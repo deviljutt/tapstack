@@ -1,0 +1,110 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+
+  --color-tap-gold: #c4a35a;
+  --color-tap-gold-dark: #b8954a;
+  --color-tap-green: #2d7a4f;
+  --color-tap-green-bright: #7cb342;
+  --color-tap-navy: #1a2744;
+  --color-tap-navy-deep: #152038;
+  --color-tap-admin: #1a3358;
+  --color-tap-accent: #d6455d;
+  --color-tap-accent-soft: #fce8eb;
+  --color-tap-purple: #7c5cbf;
+  --color-tap-purple-soft: #f3effa;
+  --color-tap-muted: #9ca3af;
+  --color-tap-border: #e5e7eb;
+  --color-tap-btn-idle: #c5cdd8;
+  --color-tap-bg: #f7f6f3;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: #111827;
+  background: #fafafa;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* Mobile: full-bleed app (matches mockups). Desktop: full page canvas. */
+.app-shell {
+  min-height: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+}
+
+.app-shell--scroll {
+  height: auto;
+  min-height: 100%;
+}
+
+.app-frame {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  background: #fff;
+}
+
+@media (min-width: 768px) {
+  .app-shell {
+    background:
+      radial-gradient(ellipse at 15% 0%, rgba(196, 163, 90, 0.14), transparent 45%),
+      radial-gradient(ellipse at 85% 100%, rgba(45, 122, 79, 0.1), transparent 50%),
+      #eceae4;
+  }
+
+  .app-frame {
+    background: transparent;
+  }
+}
+
+.apply-bg {
+  background-color: #faf9f6;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 0% 0%, rgba(212, 180, 100, 0.18), transparent),
+    radial-gradient(ellipse 70% 40% at 100% 100%, rgba(212, 180, 100, 0.12), transparent);
+}
+
+.customer-bg {
+  background-color: #faf9f6;
+  background-image:
+    radial-gradient(ellipse 70% 45% at 0% 0%, rgba(186, 220, 245, 0.45), transparent),
+    radial-gradient(ellipse 60% 40% at 100% 100%, rgba(245, 214, 150, 0.35), transparent);
+}
+
+@media (min-width: 768px) {
+  .apply-bg,
+  .customer-bg {
+    background-color: transparent;
+    background-image: none;
+  }
+}
