@@ -149,7 +149,7 @@ export function PlayerLogin() {
               <p className="text-center md:text-left text-tap-muted text-sm mt-3 md:mt-2">
                 {step === 'phone'
                   ? 'Log in to your wallet'
-                  : `We sent a code to +1 ${formatPhoneDisplay(phone)}`}
+                  : `We sent a 6-digit code to +1 ${formatPhoneDisplay(phone)}`}
               </p>
             </div>
 
@@ -158,6 +158,13 @@ export function PlayerLogin() {
                 <RoleToggle value={role} onChange={handleRoleChange} />
 
                 <div>
+                  <label className="block text-sm font-semibold text-gray-900 mb-1.5">
+                    Phone number
+                  </label>
+                  <p className="text-xs text-gray-400 mb-2">
+                    Enter your 10-digit US phone number to receive a one-time
+                    login code.
+                  </p>
                   <div
                     className={`flex items-center gap-2 rounded-2xl border bg-white px-3 py-1 ${
                       error ? 'border-rose-300' : 'border-tap-border'
@@ -178,7 +185,8 @@ export function PlayerLogin() {
                       inputMode="tel"
                       required
                       autoComplete="tel"
-                      placeholder="Phone number"
+                      placeholder="e.g. 5551234567"
+                      maxLength={14}
                       value={phone}
                       onChange={(e) => {
                         setPhone(e.target.value)
@@ -187,8 +195,14 @@ export function PlayerLogin() {
                       className="flex-1 min-w-0 py-3 px-2 text-sm outline-none bg-transparent placeholder:text-gray-400"
                     />
                   </div>
-                  {error && (
+                  {error ? (
                     <p className="text-xs text-rose-500 mt-2">{error}</p>
+                  ) : (
+                    <p className="text-xs text-gray-400 mt-2">
+                      {phoneValid
+                        ? 'Looks good — tap Continue to get your code.'
+                        : 'Must be 10 digits (example: 5551234567).'}
+                    </p>
                   )}
                 </div>
 
@@ -247,7 +261,8 @@ export function PlayerLogin() {
                     <p className="text-xs text-rose-500 mt-2">{error}</p>
                   ) : (
                     <p className="text-xs text-gray-400 mt-2">
-                      Demo code: <span className="font-semibold text-gray-600">{DEMO_OTP}</span>
+                      Enter the 6-digit OTP sent to your phone. Demo code:{' '}
+                      <span className="font-semibold text-gray-600">{DEMO_OTP}</span>
                     </p>
                   )}
                 </div>
